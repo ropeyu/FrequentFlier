@@ -1,4 +1,5 @@
----- In a new/different worksheet:
+---- In a new/different worksheet(make sure you have insertion.sql and FrequentFlier_Impl.sql opened):
+-- You can use these select statements to see what the parameters are to test out the URLs when testing the program.
 --SELECT username, passwd, passid FROM Login WHERE ROWNUM <= 10;
 --
 --SELECT COUNT(*) FROM Passengers;
