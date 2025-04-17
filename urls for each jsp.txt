@@ -1,0 +1,34 @@
+url for Login.java
+http://localhost:8080/frequentflier/login?user=kimberlypadilla&pass=diamond493
+
+url for Info.jsp
+http://localhost:8080/frequentflier/Info.jsp?pid=1
+
+url for Flights.jsp
+http://localhost:8080/frequentflier/Flights.jsp?pid=27
+
+url for FlightDetails.jsp
+http://localhost:8080/frequentflier/FlightDetails.jsp?flightid=FL001
+
+url for AwardIds.jsp
+http://localhost:8080/frequentflier/AwardIds.jsp?pid=27
+
+url for RedemptionDetails.jsp
+http://localhost:8080/frequentflier/RedemptionDetails.jsp?awardid=7&pid=27
+
+urls for TransferPoints.jsp
+1. Test Success Case: Open your browser and go to the URL:
+http://localhost:8080/frequentflier/TransferPoints.jsp?spid=1&dpid=2&npoints=500
+Check Output: Should display Transfer Successful.
+
+2. Test Insufficient Points: Try transferring more points than the source has:
+http://localhost:8080/frequentflier/TransferPoints.jsp?spid=1&dpid=2&npoints=123456
+Check Output: Should display Transfer Failed: Insufficient points in source account.
+
+3. Test Invalid Destination: Use a dpid that doesn't exist in Point_Accounts:
+http://localhost:8080/frequentflier/TransferPoints.jsp?spid=1&dpid=99999&npoints=100
+Check Output: Should display Transfer Failed: Destination passenger point account not found.
+
+4. Test Invalid Source: Use an spid that doesn't exist:
+http://localhost:8080/frequentflier/TransferPoints.jsp?spid=88888&dpid=2&npoints=100
+Check Output: Should display Transfer Failed: Source passenger point account not found.

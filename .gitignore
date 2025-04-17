@@ -1,0 +1,27 @@
+# Compiled Java class files (inside WEB-INF/classes)
+# Decide if you NEED to commit Login.class for submission.
+
+# Logs - Shouldn't be inside the webapp folder anyway, but just in case
+*.log
+logs/
+
+# IDE specific files (if you open this folder in an IDE)
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+nbproject/
+
+# JDBC Driver - Definitely should NOT be committed.
+# Make sure ojdbc11.jar is ONLY in WEB-INF/lib and add it here to prevent accidental commit.
+WEB-INF/lib/ojdbc*.jar # Ignore any ojdbc jar in lib
+
+# Operating System files
+Thumbs.db
+.DS_Store
+
+# Package files (if you ever build a .war)
+*.war
+target/
+build/
