@@ -6,8 +6,8 @@
     // Database connection details (Declare as member variables for the generated servlet)
     // !!! REPLACE THESE WITH YOUR ACTUAL ORACLE DETAILS !!!
     String dbURL = "jdbc:oracle:thin:@//artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu"; // From Login.java
-    String dbUser = "skhamid"; // CHANGE
-    String dbPassword = "tocekree"; // CHANGE
+    String dbUser = "username"; // CHANGE
+    String dbPassword = "password"; // CHANGE
     String dbDriver = "oracle.jdbc.driver.OracleDriver"; // From Login.java
 %>
 <%
