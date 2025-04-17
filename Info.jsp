@@ -66,7 +66,6 @@
 
         } catch (ClassNotFoundException e) {
             output = "Error: JDBC Driver not found. (" + e.getMessage() + ")";
-            // Print stack trace to Tomcat logs for debugging server issues
         } catch (SQLException e) {
             output = "Error: Database connection or query failed. (" + e.getMessage() + ")";
         } catch (Exception e) {
