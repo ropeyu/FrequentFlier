@@ -1,0 +1,57 @@
+---- In a new/different worksheet:
+--SELECT username, passwd, passid FROM Login WHERE ROWNUM <= 10;
+--
+--SELECT COUNT(*) FROM Passengers;
+---- etc.
+
+-- SQL for Info.jsp (adjust table/column names if yours differ slightly)
+--SELECT p.pname, pa.total_points
+--FROM Passengers p JOIN Point_Accounts pa ON p.passid = pa.passid
+--WHERE p.passid = 1;
+
+-- SQL for Flights.jsp
+--SELECT passid, flight_id, flight_miles, destination
+--FROM Flights
+--WHERE ROWNUM <= 20; -- See first 20 flights to find a valid passid
+
+--SQL for FlightDetails.jsp
+--SELECT dept_datetime, arrival_datetime, flight_miles
+--FROM Flights
+--WHERE ROWNUM <= 20;
+--
+--SELECT ft.trip_id, t.trip_miles
+--FROM Flights_Trips ft JOIN Trips t ON ft.trip_id = t.trip_id
+--WHERE ROWNUM <= 20;
+
+--SQL For AwardIds.jsp
+--SELECT DISTINCT award_id
+--FROM Redemption_History
+--WHERE passid = 1
+--ORDER BY award_id -- Ensures consistent order
+
+--SQL For RedemptionDetails.jsp
+--SELECT aw.a_description, aw.points_required, rh.redemption_date, ec.center_name
+--FROM Redemption_History rh
+--JOIN Awards aw ON rh.award_id = aw.award_id
+--JOIN ExchgCenters ec ON rh.center_id = ec.center_id
+--WHERE rh.passid = 27 AND rh.award_id = 7
+--ORDER BY rh.redemption_date -- Optional: To ensure consistent order if multiple redemptions exist
+
+--SQL For GetPassengerids.jsp
+--SELECT passid
+--FROM Passengers
+--WHERE passid != 1 -- Excludes the input passenger ID
+--ORDER BY passid   -- Optional: provides a consistent order
+
+--SQL For TransferPoints.jsp
+-- Statement 1: Deduct from source
+--UPDATE Point_Accounts
+--SET total_points = total_points - 5 -- Amount to deduct (npoints)
+--WHERE passid = 1                   -- Source passenger ID (spid)
+--  AND total_points >= 1000;          -- Check if current points >= npoints
+--
+---- Statement 2: Add points to destination
+--UPDATE Point_Accounts
+--SET total_points = total_points + 5 -- Amount to add (npoints)
+--WHERE passid = 2;                  -- Destination passenger ID (dpid)
+--ROLLBACK; --make sure to rollback if url keeps buffering
