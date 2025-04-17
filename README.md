@@ -49,6 +49,6 @@
 
 7.  **Start Apache Tomcat:**
     *   Navigate to the `bin` directory of your Tomcat installation in your command line/terminal.
-    *   Run `startup.bat` (Windows) or `startup.sh` (Mac/Linux).
+    *   Run `startup.bat` (Windows).
     *   Wait for the server to start up completely. Check the console output for errors, especially regarding the deployment of the `frequentflier` application.
 8.  **Test URLs:** Open the text file urls and begin testing the application. Make sure to replace the login information. Access the application via `http://localhost:8080/frequentflier/...`
