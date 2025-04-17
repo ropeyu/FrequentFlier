@@ -7,7 +7,7 @@
     ```bash
     git clone <your_repo_url>
     ```
-2.  **Database Setup:** Ensure you have access to the Oracle database and have run the necessary `FrequentFlier_Impl.sql` (table creation) and `insertions.sql` (data population) scripts.
+2.  **Database Setup:** Ensure you have access to the Oracle database and have run the necessary `FrequentFlier_Impl.sql` (table creation) and `insertions.sql` (data population) scripts. I tested the outputs in sqldeveloper from the Mason Oracle. Refer to the sqlStatementsfortesting.txt file. 
 3.  **Install JDBC Driver (IMPORTANT):**
     *   Download the Oracle JDBC driver **ojdbc11.jar** from the Oracle website
     *   Place the downloaded `ojdbc11.jar` file inside the `frequentflier/WEB-INF/lib` directory in your local cloned project. **(This file is not included in the repository due to .gitignore).**
