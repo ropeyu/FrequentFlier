@@ -1,117 +1,70 @@
-<%-- File: C:\...\webapps\frequentflier\FlightDetails.jsp --%>
+<%-- test url: http://localhost:8080/frequentflier/FlightDetails.jsp?flightid=FL001 --%>
+
 <%@ page import="java.sql.*" %>
-<%@ page import="java.text.SimpleDateFormat" %>
-<%@ page import="jakarta.servlet.jsp.JspWriter" %>
-<%@ page contentType="text/plain" %>
-<%!
-    // Database connection details
-    // !!! REPLACE THESE WITH YOUR ACTUAL ORACLE DETAILS !!!
-        String dbURL = "jdbc:oracle:thin:@//artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu"; // CHANGE
-        String dbUser = "username"; // CHANGE
-        String dbPassword = "password"; // CHANGE
-        String dbDriver = "oracle.jdbc.driver.OracleDriver"; // Usually correct
-
-    // Date formatter (adjust format string if needed, e.g., "yyyy-MM-dd HH:mm" if seconds aren't needed)
-    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-%>
 <%
-    // Get parameter from URL (?flightid=...)
-    String flightId = request.getParameter("flightid");
-    StringBuilder outputBuilder = new StringBuilder();
+String flightId = request.getParameter("flightid");
+if (flightId == null || flightId.isEmpty()) {
+    out.println("Error: Parameters (flightid) required.");
+    return;
+}
 
-    // --- Parameter Validation ---
-    if (flightId == null || flightId.trim().isEmpty()) {
-        outputBuilder.append("Error: Missing or empty flightid parameter.");
+Connection con = null;
+PreparedStatement flightStmt = null;
+PreparedStatement tripStmt = null;
+ResultSet flightRs = null;
+ResultSet tripRs = null;
+String result = "";
+
+try {
+    DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
+    String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
+    con = DriverManager.getConnection(url, "username", "password"); // Replace with actual username and password
+
+    String flightQuery = "SELECT dept_datetime, arrival_datetime, flight_miles FROM Flights WHERE flight_id = ?";
+    flightStmt = con.prepareStatement(flightQuery);
+    flightStmt.setString(1, flightId);
+    flightRs = flightStmt.executeQuery();
+
+    if (flightRs.next()) {
+        result += flightRs.getTimestamp("dept_datetime") + ", ";
+        result += flightRs.getTimestamp("arrival_datetime") + ", ";
+        result += flightRs.getInt("flight_miles") + ", ";
+    } else {
+        result += "No flight found for ID: " + flightId + "<br>";
+        if (flightRs != null) flightRs.close();
+        if (flightStmt != null) flightStmt.close();
+        if (con != null) con.close();
+        return;
     }
-    // --- End Parameter Validation ---
 
-    Connection conn = null;
-    PreparedStatement pstmtFlight = null;
-    PreparedStatement pstmtTrip = null;
-    ResultSet rsFlight = null;
-    ResultSet rsTrip = null;
+    String tripQuery = "SELECT t.trip_id, t.trip_miles " +
+                       "FROM Trips t " +
+                       "JOIN Flights_Trips ft ON t.trip_id = ft.trip_id " +
+                       "WHERE ft.flight_id = ?";
+    tripStmt = con.prepareStatement(tripQuery);
+    tripStmt.setString(1, flightId);
+    tripRs = tripStmt.executeQuery();
 
-    // Proceed only if flightId is valid (parameter validation passed)
-    if (outputBuilder.length() == 0) {
-        try {
-            // 1. Load the Oracle JDBC driver
-            Class.forName(dbDriver);
+    boolean foundTrips = false;
+    while (tripRs.next()) {
+        foundTrips = true;
+        result += tripRs.getString("trip_id") + ", " + tripRs.getInt("trip_miles") + ", ";
+    }
 
-            // 2. Establish the connection
-            conn = DriverManager.getConnection(dbURL, dbUser, dbPassword);
+    if (!foundTrips) {
+        result += "No trips found for ID: " + flightID + "<br>";
+    }
+    else {result += "<br>";}
 
-            // --- Query 1: Get Flight Details ---
-            String sqlFlight = "SELECT dept_datetime, arrival_datetime, flight_miles FROM Flights WHERE flight_id = ?";
-            pstmtFlight = conn.prepareStatement(sqlFlight);
-            pstmtFlight.setString(1, flightId);
-            rsFlight = pstmtFlight.executeQuery();
-
-            if (rsFlight.next()) {
-                // Flight found, retrieve details
-                Timestamp deptTs = rsFlight.getTimestamp("dept_datetime");
-                Timestamp arrTs = rsFlight.getTimestamp("arrival_datetime");
-                int flightMiles = rsFlight.getInt("flight_miles");
-
-                // Append formatted flight details to output
-                outputBuilder.append(deptTs != null ? sdf.format(deptTs) : "N/A");
-                outputBuilder.append(",");
-                outputBuilder.append(arrTs != null ? sdf.format(arrTs) : "N/A");
-                outputBuilder.append(",");
-                outputBuilder.append(flightMiles);
-
-                // --- Query 2: Get Associated Trip Details ---
-                String sqlTrip = "SELECT ft.trip_id, t.trip_miles " +
-                                 "FROM Flights_Trips ft JOIN Trips t ON ft.trip_id = t.trip_id " +
-                                 "WHERE ft.flight_id = ?";
-                // Re-use the connection, create a new statement
-                pstmtTrip = conn.prepareStatement(sqlTrip);
-                pstmtTrip.setString(1, flightId); // Use the same flightId
-                rsTrip = pstmtTrip.executeQuery();
-
-                // Use a separate StringBuilder for trip info
-                StringBuilder tripsInfo = new StringBuilder();
-                boolean firstTrip = true;
-                while (rsTrip.next()) {
-                    if (!firstTrip) {
-                        tripsInfo.append(";"); // Separator between trips
-                    }
-                    // Format: trip_id:trip_miles
-                    tripsInfo.append(rsTrip.getString("trip_id"));
-                    tripsInfo.append(":");
-                    tripsInfo.append(rsTrip.getInt("trip_miles"));
-                    firstTrip = false;
-                }
-                // --- End Trip Query Processing ---
-
-                // Append the combined trip info string (will be empty if no trips found)
-                outputBuilder.append(","); // Separator between flight details and trip details
-                outputBuilder.append(tripsInfo.toString());
-
-            } else {
-                // Flight ID not found in the Flights table
-                outputBuilder.append("No details found for flightid: ").append(flightId);
-            }
-             // --- End Flight Query Processing ---
-
-        } catch (ClassNotFoundException e) {
-            outputBuilder.setLength(0); // Clear any partial output on critical error
-            outputBuilder.append("Error: JDBC Driver not found. (").append(e.getMessage()).append(")");
-        } catch (SQLException e) {
-            outputBuilder.setLength(0); // Clear partial output
-            outputBuilder.append("Error: Database connection or query failed. (").append(e.getMessage()).append(")");
-        } catch (Exception e) {
-            outputBuilder.setLength(0); // Clear partial output
-            outputBuilder.append("Error: An unexpected error occurred. (").append(e.getMessage()).append(")");
-        } finally {
-            // 7. Close ALL resources in reverse order of creation, checking for nulls
-            try { if (rsTrip != null) rsTrip.close(); } catch (SQLException e) { e.getMessage(); }
-            try { if (pstmtTrip != null) pstmtTrip.close(); } catch (SQLException e) { e.getMessage(); }
-            try { if (rsFlight != null) rsFlight.close(); } catch (SQLException e) { e.getMessage(); }
-            try { if (pstmtFlight != null) pstmtFlight.close(); } catch (SQLException e) { e.getMessage(); }
-            try { if (conn != null) conn.close(); } catch (SQLException e) { e.getMessage(); }
-        }
-    } // End of parameter validation 'if' block
-
-    // 8. Print the final output string (data or error message)
-    out.print(outputBuilder.toString());
+} catch (Exception e) {
+    out.println("Error: " + e.getMessage());
+} finally {
+    // Close resources after all work is done
+    if (tripRs != null) tripRs.close();
+    if (tripStmt != null) tripStmt.close();
+    if (flightRs != null) flightRs.close();
+    if (flightStmt != null) flightStmt.close();
+    if (con != null) con.close();
+    out.println(result);
+}
 %>
