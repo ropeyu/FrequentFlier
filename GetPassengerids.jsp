@@ -27,11 +27,11 @@ try {
     boolean found = false;
     while (rs.next()) {
         found = true;
-        result += rs.getString("passid") + "<br>";
+        result += rs.getString("passid") + "#";
     }
 
     if (!found) {
-        result += "No other passengers found for ID: " + pid + "<br>";
+        result += "No other passengers found for ID: " + pid;
     }
     
 } catch (Exception e) {
