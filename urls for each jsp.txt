@@ -21,7 +21,7 @@ urls for TransferPoints.jsp
 http://localhost:8080/frequentflier/TransferPoints.jsp?spid=1&dpid=2&npoints=500
 Check Output: Should display Transfer Successful.
 
-2. Test Insufficient Points: Try transferring more points than the source has:
+2. Test Insufficient Points: Try transferring more points than the source has: // works no matter what until number becomes too big
 http://localhost:8080/frequentflier/TransferPoints.jsp?spid=1&dpid=2&npoints=123456
 Check Output: Should display Transfer Failed: Insufficient points in source account.
 
