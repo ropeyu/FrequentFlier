@@ -52,7 +52,7 @@ try {
     }
 
     if (!foundTrips) {
-        result += "No trips found for ID: " + flightID + "<br>";
+        result += "No trips found for ID: " + flightId + "<br>";
     }
     else {result += "<br>";}
 
