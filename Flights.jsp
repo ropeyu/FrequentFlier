@@ -12,7 +12,7 @@
         try {
             DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
             String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-            Connection con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
+            Connection con = DriverManager.getConnection(url, "username", "password"); // Database credentials
 
             String sql = "SELECT f.flight_id, f.flight_miles, f.destination " +
                          "FROM flights f " +
@@ -27,11 +27,11 @@
                 found = true;
                 result += rs.getString("flight_id")  + ", ";
                 result += rs.getInt("flight_miles")  + ", ";
-                result += rs.getString("destination") + "<br>";
+                result += rs.getString("destination") + "#";
             }
 
             if (!found) {
-                result += "No flight found for ID: " + pid + "<br>";
+                result += "No flight found for ID: " + pid;
             }
 
             rs.close();

@@ -17,7 +17,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "username", "password"); // Database credentials
     String sql = "SELECT p.pname, pa.total_points " +
                  "FROM Passengers p JOIN Point_Accounts pa ON p.passid = pa.passid " +
                  "WHERE p.passid = ?";
@@ -27,9 +27,9 @@ try {
 
     if (rs.next()) {
         result += rs.getString("pname") + ", ";
-        result += rs.getInt("total_points") + "<br>";
+        result += rs.getInt("total_points") + "#";
     } else {
-        result += "No passenger found with ID: " + pid  + "<br>";
+        result += "No passenger found with ID: " + pid;
     }
 
 } catch (Exception e) {

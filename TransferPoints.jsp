@@ -32,7 +32,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "username", "password"); // Database credentials
     con.setAutoCommit(false);
 
     String deductSql = "UPDATE Point_Accounts SET total_points = total_points - ? WHERE passid = ?";
@@ -49,10 +49,10 @@ try {
 
     if (rows1 > 0 && rows2 > 0) {
         con.commit();
-        result += "Point transfer successful. " + npoints + " points transferred from passenger ID " + spid + " to passenger ID " + dpid + ".<br>";
+        result += "Point transfer successful. " + npoints + " points transferred from passenger ID " + spid + " to passenger ID " + dpid + ".";
     } else {
         con.rollback();
-        result += "Error: Transfer failed. Please check if both passenger IDs are valid.<br>";
+        result += "Error: Transfer failed. Please check if both passenger IDs are valid.";
     }
 
 } catch (Exception e) {

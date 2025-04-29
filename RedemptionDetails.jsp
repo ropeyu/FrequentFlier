@@ -35,9 +35,9 @@ try {
         result += rs.getString("a_description") + ", ";
         result += rs.getInt("points_required") + ", ";
         result += rs.getDate("redemption_date") + ", ";
-        result += rs.getString("center_name") + "<br>";
+        result += rs.getString("center_name") + "#";
     } else {
-        result += "No redemption found for ID: " + awardId + " and Passenger ID: " + pid + "<br>";
+        result += "No redemption found for ID: " + awardId + " and Passenger ID: " + pid;
     }
 
 } catch (Exception e) {

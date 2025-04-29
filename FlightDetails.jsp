@@ -23,7 +23,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "username", "password"); // Database credentials
 
     String flightQuery = "SELECT dept_datetime, arrival_datetime, flight_miles FROM Flights WHERE flight_id = ?";
     flightStmt = con.prepareStatement(flightQuery);
@@ -57,9 +57,9 @@ try {
     }
 
     if (!foundTrips) {
-        result += "No trips found for ID: " + flightId + "<br>";
+        result += "No trips found for ID: " + flightId;
     }
-    else {result += "<br>";}
+    else {result += "#";}
 
 } catch (Exception e) {
     out.println("Error: " + e.getMessage());

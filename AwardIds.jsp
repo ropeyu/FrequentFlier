@@ -27,11 +27,11 @@ try {
     boolean found = false;
     while (rs.next()) {
         found = true;
-        result += rs.getString("award_id") + "<br>";
+        result += rs.getString("award_id") + "#";
     }
 
     if (!found) {
-        result += "No award IDs found for ID: " + pid + "<br>";
+        result += "No award IDs found for ID: " + pid;
     }
 
 } catch (Exception e) {
