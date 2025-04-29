@@ -13,8 +13,8 @@ public class Login extends HttpServlet {
         // --- Oracle Database Connection Details ---
         // !!! REPLACE THESE WITH YOUR ACTUAL ORACLE DETAILS !!!
         String dbURL = "jdbc:oracle:thin:@//artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu"; // CHANGE
-        String dbUser = "skhamid"; // CHANGE
-        String dbPassword = "tocekree"; // CHANGE
+        String dbUser = "usernaame"; // CHANGE
+        String dbPassword = "password"; // CHANGE
         String dbDriver = "oracle.jdbc.driver.OracleDriver"; // Usually correct
 
         // Get parameters from the URL (e.g., ?user=...&pass=...)
