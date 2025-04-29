@@ -18,7 +18,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "username", "password"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
 
     String sql = "SELECT a.a_description, a.points_required, r.redemption_date, ec.center_name " +
                  "FROM Redemption_history r " +

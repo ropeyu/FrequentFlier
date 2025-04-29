@@ -1,6 +1,11 @@
 <%-- test url: http://localhost:8080/frequentflier/FlightDetails.jsp?flightid=FL001 --%>
 
 <%@ page import="java.sql.*" %>
+<%-- This script retrieves flight and trip details based on a flight ID. 
+     It connects to an Oracle database to fetch departure and arrival times, 
+     flight miles, and associated trip information for the given flight ID. 
+     If no flight or trips are found, it outputs an error message. 
+     The database connection and resources are properly closed after execution. --%>
 <%
 String flightId = request.getParameter("flightid");
 if (flightId == null || flightId.isEmpty()) {
@@ -18,7 +23,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "username", "password"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
 
     String flightQuery = "SELECT dept_datetime, arrival_datetime, flight_miles FROM Flights WHERE flight_id = ?";
     flightStmt = con.prepareStatement(flightQuery);
@@ -52,7 +57,7 @@ try {
     }
 
     if (!foundTrips) {
-        result += "No trips found for ID: " + flightID + "<br>";
+        result += "No trips found for ID: " + flightId + "<br>";
     }
     else {result += "<br>";}
 

@@ -17,7 +17,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "username", "password"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
 
     String sql = "SELECT passid FROM Passengers WHERE passid != ?";
     ps = con.prepareStatement(sql);
@@ -27,11 +27,11 @@ try {
     boolean found = false;
     while (rs.next()) {
         found = true;
-        result += rs.getString("passid") + "<br>";
+        result += rs.getString("passid") + "#";
     }
 
     if (!found) {
-        result += "No other passengers found for ID: " + pid + "<br>";
+        result += "No other passengers found for ID: " + pid;
     }
     
 } catch (Exception e) {

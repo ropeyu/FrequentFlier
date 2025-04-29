@@ -17,7 +17,7 @@ String result = "";
 try {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
     String url = "jdbc:oracle:thin:@artemis.vsnet.gmu.edu:1521/vse18c.vsnet.gmu.edu";
-    con = DriverManager.getConnection(url, "username", "password"); // Replace with actual username and password
+    con = DriverManager.getConnection(url, "skhamid", "tocekree"); // Replace with actual username and password
 
     String sql = "SELECT DISTINCT award_id FROM Redemption_History WHERE passid = ?";
     ps = con.prepareStatement(sql);
