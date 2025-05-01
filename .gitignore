@@ -1,30 +1,58 @@
-# Compiled Java class files (inside WEB-INF/classes)
-# Decide if you NEED to commit Login.class for submission.
+# === Webapp Rules (Existing) ===
 
-# Logs - Shouldn't be inside the webapp folder anyway, but just in case
+# Compiled Java class files (inside WEB-INF/classes)
+# Decide if you NEED to commit Login.class for submission. If YES, leave commented.
+# WEB-INF/classes/*.class
+
+# Logs
 *.log
 logs/
 
-# IDE specific files (if you open this folder in an IDE)
-.idea/
-*.iml
+# JDBC Driver (IMPORTANT - Already correctly ignored)
+WEB-INF/lib/ojdbc*.jar
+
+# Embedded Git repository / Other Folders
+CS450P4/
+
+# Package files
+*.war
+target/
+build/ # General build folder (might conflict if Android has one at root, but usually ok)
+
+# === IDE specific files (General) ===
+# Keep these as they cover various IDEs
+.idea/ # Covers root .idea folder if any
+*.iml # Covers root .iml file if any
 .settings/
 .classpath
 .project
 nbproject/
 
-# JDBC Driver - Definitely should NOT be committed.
-# Make sure ojdbc11.jar is ONLY in WEB-INF/lib and add it here to prevent accidental commit.
-WEB-INF/lib/ojdbc*.jar # Ignore any ojdbc jar in lib
-
-# Operating System files
+# === OS Files (Existing) ===
 Thumbs.db
 .DS_Store
 
-# Embedded Git repository
-CS450P4/
+# ========================================
+# === Android Project Rules (Relative to this root folder) ===
+# ========================================
 
-# Package files (if you ever build a .war)
-*.war
-target/
-build/
+# Build Folders (Generated code, APKs, etc. - VERY IMPORTANT)
+/FreqFlier/app/build/
+/FreqFlier/build/
+
+# Gradle Cache Folder
+/FreqFlier/.gradle/
+
+# Local configuration file (Contains SDK path, sometimes keys - DO NOT COMMIT)
+/FreqFlier/local.properties
+
+# IDE files (Android Studio specific - prevents committing user settings/cache)
+/FreqFlier/.idea/
+/FreqFlier/*.iml
+/FreqFlier/app/*.iml
+
+# Misc generated Android files/folders
+*.apk
+*.aab
+*.ap_
+/FreqFlier/captures/
