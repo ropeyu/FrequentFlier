@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- Database Connection Environment Entries -->
+    <!-- These entries will be accessible via JNDI lookup -->
+    <!-- IMPORTANT: Replace values below with your actual database details! -->
+
+    <Environment name="db.url"
+                 value="jdbc:oracle:thin:@//100.99.99.91:1521/FREEPDB1
+"
+                 type="java.lang.String"
+                 override="false"/>
+
+    <Environment name="db.user"
+                 value="PDBADMIN"
+                 type="java.lang.String"
+                 override="false"/>
+
+    <Environment name="db.password"
+                 value="YourStrongPassword!"
+                 type="java.lang.String"
+                 override="false"/>
+
+    <Environment name="db.driver"
+                 value="oracle.jdbc.OracleDriver"
+                 type="java.lang.String"
+                 override="false"/>
+
+</Context>

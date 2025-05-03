@@ -1,5 +1,8 @@
-url for Login.java
+url for Login.java (NO REDEMPTION OR FLIGHTS)
 http://localhost:8080/frequentflier/login?user=kimberlypadilla&pass=diamond493
+
+url for Login.java (HAS REDEMPTIONS, HAS FLIGHTS)
+http://localhost:8080/frequentflier/login?user=housejennifer&pass=america795
 
 url for Info.jsp
 http://localhost:8080/frequentflier/Info.jsp?pid=1

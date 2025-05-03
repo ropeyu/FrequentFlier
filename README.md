@@ -12,15 +12,14 @@
     *   Download the Oracle JDBC driver **ojdbc11.jar** from the Oracle website
     *   Place the downloaded `ojdbc11.jar` file inside the `frequentflier/WEB-INF/lib` directory in your local cloned project. **(This file is not included in the repository due to .gitignore).**
 4.  **Configure Connection Details:** Update the placeholder database connection details (URL, username, password) inside the `*.java` and `*.jsp` files to match your Oracle credentials.
-5. 5.  **Compile Servlet(s) (If Source Provided):**
+5.  **Compile Servlet(s) (If Source Provided):**
     *   This repository contains `Login.java`. Ensure it is compiled into `Login.class` located inside `WEB-INF/classes`.
     *   Open Git Bash/Terminal **inside** the `frequentflier` folder.
     *   Run the compilation command, targeting Java 11 for compatibility with Tomcat 10.0.x:
         ```bash
         # Adjust path to servlet-api.jar if your Tomcat is installed elsewhere relative to the project
-        javac --release 11 -cp "../lib/servlet-api.jar;WEB-INF/lib/ojdbc11.jar" -d WEB-INF/classes WEB-INF/classes/Login.java
+        javac --release 11 -cp "WEB-INF/lib/jakarta.servlet-api-5.0.0.jar;WEB-INF/lib/ojdbc11.jar" -d WEB-INF/classes WEB-INF/classes/Login.java
         ```
-        *(Note: Adjust the path `../lib/servlet-api.jar` if your `frequentflier` folder is not directly inside `webapps` when compiling. A direct path like `"C:/path/to/tomcat/lib/servlet-api.jar;..."` might be more reliable).*
 
 6.  **Deploy to Tomcat (IMPORTANT):**
     *   Locate your Apache Tomcat installation directory (e.g., `C:\path\to\apache-tomcat-10.0.23`).

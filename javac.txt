@@ -1,0 +1,4 @@
+javac \
+-cp "/Users/mithranmohanraj/Documents/apache-tomcat-10.0.23/lib/jakarta.servlet-api-X.Y.Z.jar" \
+-d "/Users/mithranmohanraj/Documents/apache-tomcat-10.0.23/webapps/frequentflier/WEB-INF/classes" \
+"/Users/mithranmohanraj/Documents/apache-tomcat-10.0.23/webapps/frequentflier/WEB-INF/classes/Login.java"

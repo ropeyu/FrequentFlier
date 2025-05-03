@@ -1,0 +1,1 @@
+This is an android app client for the frequentflier tomcat server. IT IS NESTED WITHIN THE FREQUENTFLIER WEBAPP FOR CONVENIENCE.
