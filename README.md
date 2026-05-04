@@ -1,5 +1,11 @@
-# Frequent Flier Web Application (Part 4 Server-Side)
+# Frequent Flier — Full Stack Loyalty Program Application
+## CS 450: Database Concepts | George Mason University | Group Project
 
+A full stack application simulating a frequent flier loyalty program. The backend is a Java Servlet/JSP web server connected to an Oracle relational database via JDBC. The Android frontend (built in Android Studio) communicates with the backend using Volley for HTTP requests, displaying flight information, passenger data, awards, and point transfers.
+
+**My contributions:** Co-designed the normalized relational database schema with the full team. Wrote SQL INSERT statements to populate the database. Built the foundational structure of the Android application, which was later refined by teammates for UI polish.
+
+**Tech stack:** Java, JSP, SQL, Oracle JDBC, Apache Tomcat (backend) · Android Studio, Volley (frontend)
 
 ## Setup Instructions
 
